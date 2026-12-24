@@ -1,4 +1,3 @@
-Failed to connect to user scope bus via local transport: Operation not permitted (consider using --machine=<user>@.host --user to connect to bus of other user)
 # Awesome Productivity Tools
 
 A curated list of awesome productivity tools and products to help you stay organized, focused, and efficient. Feel free to suggest additions to this list!
