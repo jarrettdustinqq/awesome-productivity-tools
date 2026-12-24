@@ -1,11 +1,10 @@
-Failed to connect to user scope bus via local transport: Operation not permitted (consider using --machine=<user>@.host --user to connect to bus of other user)
 # Fieldwork: Ambition Sprint
 
 A small, offline-first planner that turns a big ambition into a 90-day project with visible evidence of progress.
 
 ## Try it
 
-Open `ambition-sprint.html` in a browser. The ZIP also contains the same page as `index.html`, which is the entry point for static hosting. Choose **Try an example** to see a sample plan, or enter a goal of your own. Use **Print / save** to keep the generated plan as a PDF or paper copy.
+Open `index.html` in a browser, or use the public page URL after static hosting is configured. Choose **Try an example** to see a sample plan, or enter a goal of your own. Use **Print / save** to keep the generated plan as a PDF or paper copy.
 
 The page has no server connection. What someone types stays in that browser tab; the tool does not collect or transmit it.
 
@@ -19,7 +18,7 @@ Count a person as helped only if they actually used the planner and can point to
 
 > I made a small planner for turning an ambitious goal into a practical 90-day project. Would you try it and tell me what was useful, confusing, or missing? No pressure to finish the plan. I’m looking for honest feedback, not praise. The file works locally in a browser and doesn’t send your answers anywhere.
 
-Attach `ambition-sprint.html` when sharing this invitation.
+Attach `index.html` when sharing this invitation.
 
 ## Feedback notes
 
