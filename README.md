@@ -101,6 +101,8 @@ A curated list of awesome productivity tools and products to help you stay organ
 
 ## Miscellaneous
 
+- **[Fieldwork: Ambition Sprint](./fieldwork/)** *(experimental)* — An offline-first planner that turns a large goal into a concrete first step and a 90-day feedback loop.
+
 1. **[IFTTT](https://ifttt.com)** - Automation for connecting apps and services.
 2. **[Zapier](https://zapier.com)** - Automation for busy people.
 3. **[Trello Power-Ups](https://trello.com/power-ups)** - Enhancements for Trello.
@@ -116,3 +118,4 @@ A curated list of awesome productivity tools and products to help you stay organ
 
 **Contribute to This List**
 Your contributions are welcome! If you have a favorite productivity tool that's not listed here, feel free to add it or suggest it. Just fork this repository, add your tool to the list, and submit a pull request. We're always looking for new tools to make our lives more productive!
+

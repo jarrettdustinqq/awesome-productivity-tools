@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>Ambition Sprint — turn a big goal into evidence</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20251f;
+      --muted: #667067;
+      --paper: #f5f2ec;
+      --card: #fffefa;
+      --line: #deded3;
+      --green: #245c45;
+      --lime: #dce9b5;
+      --orange: #e88a55;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .page { width: min(1040px, calc(100% - 36px)); margin: 0 auto; padding: 28px 0 56px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 66px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px 9px 9px 3px; background: var(--green); color: white; font-size: 15px; }
+    .top-note { color: var(--muted); font-size: 13px; }
+    .hero { max-width: 760px; margin-bottom: 38px; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 740px; margin: 13px 0 15px; font-size: clamp(42px, 7vw, 76px); line-height: .98; letter-spacing: -.065em; font-weight: 730; }
+    h1 span { color: var(--green); }
+    .intro { max-width: 610px; margin: 0; color: #586159; font-size: 17px; line-height: 1.65; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 18px; align-items: start; }
+    .card { border: 1px solid var(--line); border-radius: 17px; background: var(--card); padding: 24px; box-shadow: 0 8px 26px rgb(30 40 24 / 3%); }
+    .card h2 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.025em; }
+    .hint { margin: 0 0 21px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    label { display: block; margin: 17px 0 7px; font-size: 13px; font-weight: 680; }
+    input, textarea { width: 100%; border: 1px solid #d6d9cf; border-radius: 9px; background: white; color: var(--ink); padding: 12px 13px; font: inherit; font-size: 14px; outline: none; }
+    input:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(36 92 69 / 12%); }
+    textarea { min-height: 78px; resize: vertical; line-height: 1.5; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .actions { display: flex; gap: 10px; align-items: center; margin-top: 22px; }
+    button { border: 0; border-radius: 9px; background: var(--green); color: white; padding: 12px 16px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #194a36; }
+    button.secondary { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    button.secondary:hover { background: #f3f3eb; }
+    .result { min-height: 470px; background: #e9efdf; border-color: #d5dfc8; }
+    .result-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .result-actions { display: flex; align-items: center; gap: 8px; }
+    .result-actions button { padding: 8px 11px; font-size: 12px; }
+    .badge { border-radius: 999px; background: var(--lime); padding: 7px 10px; color: #385127; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .empty { display: grid; min-height: 340px; place-content: center; text-align: center; }
+    .empty[hidden] { display: none; }
+    .empty .spark { margin: 0 auto 14px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #cfdbc0; border-radius: 50%; color: var(--green); font-size: 22px; }
+    .empty strong { font-size: 16px; }
+    .empty p { max-width: 250px; margin: 8px auto 0; color: #66715e; font-size: 13px; line-height: 1.55; }
+    .plan { display: none; }
+    .plan h3 { margin: 0 0 5px; font-size: 25px; line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
+    .plan .lead { margin: 0 0 18px; color: #586750; font-size: 13px; line-height: 1.55; }
+    .proof { border-left: 3px solid var(--orange); margin: 16px 0 21px; padding: 2px 0 2px 12px; }
+    .proof small, .week small { display: block; color: #61705b; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .proof strong { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; }
+    .week { border-top: 1px solid #ccd8c1; padding: 13px 0; }
+    .week strong { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; font-weight: 620; }
+    .foot { margin-top: 22px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 740px) {
+      header { margin-bottom: 48px; }
+      .top-note { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      .result { min-height: 350px; }
+      .empty { min-height: 220px; }
+    }
+    @media (max-width: 430px) {
+      .page { width: min(100% - 24px, 1040px); }
+      .card { padding: 19px; }
+      .two { grid-template-columns: 1fr; gap: 0; }
+      .actions { flex-wrap: wrap; }
+    }
+    @media print {
+      body { background: white; }
+      header, .hero, .form-card, .foot { display: none !important; }
+      .page { width: 100%; padding: 0; }
+      .layout { display: block; }
+      .result { min-height: 0; box-shadow: none; background: white; border: 1px solid #bbb; }
+      .empty { display: none !important; }
+      .plan { display: block !important; }
+      .result-top button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true">↗</span> Fieldwork / 01</div>
+      <div class="top-note">A small tool for turning ambition into evidence</div>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <div class="eyebrow">Make the next move real</div>
+      <h1 id="title">Big ambition.<br><span>Visible progress.</span></h1>
+      <p class="intro">A strong goal needs a result you can point to. Describe what you want to build, define the proof, and leave with a 90-day path you can start today.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card form-card" aria-labelledby="form-title">
+        <h2 id="form-title">Set up your sprint</h2>
+        <p class="hint">Keep it honest and specific. You can change the plan as you learn.</p>
+        <form id="sprint-form">
+          <label for="goal">What do you want to make real?</label>
+          <input id="goal" name="goal" maxlength="90" placeholder="Build a portfolio, learn a craft, help a community…" required>
+
+          <label for="who">Who would benefit from it?</label>
+          <input id="who" name="who" maxlength="90" placeholder="A kind of person, team, or community" required>
+
+          <label for="proof">What could 10 people use or benefit from in 90 days?</label>
+          <textarea id="proof" name="proof" maxlength="180" placeholder="A working demo, a short guide, a performance, a first client…" required></textarea>
+
+          <div class="two">
+            <div>
+              <label for="time">Time you can give each week</label>
+              <input id="time" name="time" maxlength="30" placeholder="e.g. 4 hours" required>
+            </div>
+            <div>
+              <label for="first">A first action under 30 minutes</label>
+              <input id="first" name="first" maxlength="100" placeholder="e.g. outline the first page" required>
+            </div>
+            <div>
+              <label for="cue">When and where will you do it?</label>
+              <input id="cue" name="cue" maxlength="90" placeholder="e.g. Tuesday at 6 pm, at my desk" required>
+            </div>
+          </div>
+          <label for="ifthen">If an obstacle shows up, then I will…</label>
+          <input id="ifthen" name="ifthen" maxlength="140" placeholder="e.g. If I feel stuck, then I’ll work for just 10 minutes" required>
+          <div class="actions">
+            <button type="submit">Build my sprint</button>
+            <button class="secondary" id="use-example" type="button">Try an example</button>
+            <button class="secondary" type="reset">Clear</button>
+          </div>
+          <p id="status" class="sr-only" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card result" aria-labelledby="result-title" aria-live="polite">
+        <div class="result-top">
+          <h2 id="result-title">Your 90-day proof</h2>
+          <div class="result-actions"><span class="badge">One sprint</span><button class="secondary" id="print-plan" type="button" hidden>Print / save</button></div>
+        </div>
+        <div class="empty" id="empty-state">
+          <div class="spark" aria-hidden="true">✳</div>
+          <strong>Your plan will appear here.</strong>
+          <p>Start with a result that could help real people. Make the first step small enough to do today.</p>
+        </div>
+        <div class="plan" id="plan" aria-hidden="true">
+          <h3 id="out-goal"></h3>
+          <p class="lead" id="out-who"></p>
+          <div class="proof"><small>Proof by day 90</small><strong id="out-proof"></strong></div>
+          <div class="week"><small>Weeks 1–2 · Understand</small><strong id="out-first"></strong></div>
+          <div class="week"><small>First work session</small><strong id="out-cue"></strong></div>
+          <div class="week"><small>If / then plan</small><strong id="out-ifthen"></strong></div>
+          <div class="week"><small>Weeks 3–4 · Make</small><strong>Build the rough version. Keep the scope small enough to finish with <span id="out-time-1"></span> per week.</strong></div>
+          <div class="week"><small>Weeks 5–8 · Learn</small><strong>Put it in front of 3 people it could help. Ask what was useful and what was confusing. Improve it based on what you hear.</strong></div>
+          <div class="week"><small>Weeks 9–12 · Share</small><strong>Make the finished version easy to try. Aim for 10 people to use it or benefit from it, and record what happened.</strong></div>
+          <div class="footnote" style="margin-top:16px;color:#586750;font-size:12px;line-height:1.5">Success is the finished work and what you learn. Recognition can follow, but it cannot be promised.</div>
+        </div>
+      </section>
+    </div>
+    <p class="foot">Your entries stay in this browser tab and are not sent anywhere. When your plan appears, use your browser’s print command to save or share it.</p>
+  </main>
+  <script>
+    const form = document.querySelector('#sprint-form');
+    const plan = document.querySelector('#plan');
+    const empty = document.querySelector('#empty-state');
+    const status = document.querySelector('#status');
+    const printButton = document.querySelector('#print-plan');
+    const exampleButton = document.querySelector('#use-example');
+
+    exampleButton.addEventListener('click', () => {
+      form.elements.goal.value = 'Help people turn an ambitious goal into a first finished project';
+      form.elements.who.value = 'People who feel stuck at the starting line';
+      form.elements.proof.value = 'A simple planner used by 10 people to define and complete a first step';
+      form.elements.time.value = '4 hours';
+      form.elements.first.value = 'Ask three people what makes a big goal hard to start';
+      form.elements.cue.value = 'Today, send a short message to one trusted person';
+      form.elements.ifthen.value = 'If I start overthinking the idea, then I will ask just one question and listen';
+      form.requestSubmit();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const values = Object.fromEntries(new FormData(form).entries());
+      document.querySelector('#out-goal').textContent = values.goal.trim();
+      document.querySelector('#out-who').textContent = `Made for ${values.who.trim()}. Available time: ${values.time.trim()} each week.`;
+      document.querySelector('#out-proof').textContent = values.proof.trim();
+      document.querySelector('#out-first').textContent = values.first.trim();
+      document.querySelector('#out-cue').textContent = values.cue.trim();
+      document.querySelector('#out-ifthen').textContent = values.ifthen.trim();
+      document.querySelector('#out-time-1').textContent = values.time.trim();
+      empty.hidden = true;
+      plan.style.display = 'block';
+      plan.setAttribute('aria-hidden', 'false');
+      printButton.hidden = false;
+      status.textContent = 'Your 90-day sprint is ready.';
+    });
+
+    form.addEventListener('reset', () => {
+      plan.style.display = 'none';
+      plan.setAttribute('aria-hidden', 'true');
+      empty.hidden = false;
+      printButton.hidden = true;
+      status.textContent = 'Sprint cleared.';
+    });
+
+    printButton.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
+
